@@ -202,9 +202,9 @@ s3://mart/seoul_bike/source_ingested_on=2026-10-13/hourly_demand.parquet
 
 ![Успешный запуск dbt_transform](../images/airflow_dbt_transform_success.png)
 
-**Граф зависимостей задач Airflow:**
+**Зависимости между DAG Airflow:**
 
-![Граф зависимостей Airflow](../images/airflow_dbt_transform_graph.png)
+![Зависимости между DAG Airflow](../images/airflow_dag_dependencies.png)
 
 **Граф происхождения данных dbt:**
 

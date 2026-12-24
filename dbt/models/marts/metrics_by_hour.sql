@@ -15,11 +15,8 @@ WITH aggregated AS (
             WHERE functioning_day = TRUE
         ) AS operating_rentals_total,
 
-        ROUND(
-            AVG(rented_bike_count) FILTER (
-                WHERE functioning_day = TRUE
-            ),
-            2
+        AVG(rented_bike_count) FILTER (
+            WHERE functioning_day = TRUE
         ) AS avg_rentals_operating
 
     FROM {{ ref('hourly_demand') }}
@@ -28,9 +25,7 @@ WITH aggregated AS (
 
 SELECT
     *,
-    ROUND(
-        100.0 * operating_rentals_total
-        / NULLIF(SUM(operating_rentals_total) OVER (), 0),
-        2
-    ) AS share_of_total_rentals_pct
+    100.0 * operating_rentals_total
+    / NULLIF(SUM(operating_rentals_total) OVER (), 0)
+        AS share_of_total_rentals_pct
 FROM aggregated

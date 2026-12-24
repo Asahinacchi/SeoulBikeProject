@@ -15,11 +15,8 @@ SELECT
         WHERE functioning_day = TRUE
     ) AS operating_rentals_total,
 
-    ROUND(
-        AVG(rented_bike_count) FILTER (
-            WHERE functioning_day = TRUE
-        ),
-        2
+    AVG(rented_bike_count) FILTER (
+        WHERE functioning_day = TRUE
     ) AS avg_rentals_operating
 
 FROM {{ ref('hourly_demand') }}

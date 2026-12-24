@@ -18,8 +18,9 @@ with DAG(
     description="Ожидание RAW и автоматическое выполнение dbt-преобразований.",
     default_args=DEFAULT_ARGS,
     start_date=datetime(2026, 1, 1),
-    schedule=None,
-    catchup=False,
+    end_date=datetime(2026, 1, 1),
+    schedule="@daily",
+    catchup=True,
     max_active_runs=1,
     tags=["dbt", "seoul_bike", "analytics"],
 ) as dag:

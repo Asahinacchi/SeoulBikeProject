@@ -113,8 +113,9 @@ def load_to_raw(
 with DAG(
     dag_id="ingest_raw",
     start_date=datetime(2026, 1, 1),
-    schedule=None,
-    catchup=False,
+    end_date=datetime(2026, 1, 1),
+    schedule="@daily",
+    catchup=True,
     tags=["seoul-bike", "raw", "ingestion"],
 ) as dag:
 
