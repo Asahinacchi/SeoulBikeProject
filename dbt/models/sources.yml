@@ -1,0 +1,13 @@
+
+version: 2
+
+sources:
+  - name: raw
+    description: "Исходные данные Seoul Bike Sharing Demand из S3 RAW."
+
+    meta:
+      external_location: "read_csv_auto('s3://raw/seoul_bike/ingested_on={{ var('source_ingested_on') }}/SeoulBikeData.csv', encoding='latin-1', hive_partitioning=true)"
+
+    tables:
+      - name: seoul_bike
+        description: "Исходный CSV с почасовыми наблюдениями аренды велосипедов в Сеуле."

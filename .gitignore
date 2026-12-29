@@ -14,3 +14,4 @@ dbt/logs/
 *.log
 .DS_Store
 logs/
+dbt/.user.yml
